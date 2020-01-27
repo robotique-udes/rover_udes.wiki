@@ -1,9 +1,9 @@
 # rover_base
 
-## Subfolder rover_arduino
+## Subfolder rover_cam_control
 
-Contains script for the camera's pan/tilt system Arduino
+Contains cam control and panorama plugin for the interface
 
 ## Subfolder rover_drivers
 
-Contains launch files to bring up all sensors such as camera and IMU
+Contains main interface plugins and launch files
