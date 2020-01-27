@@ -4,6 +4,6 @@
 
 Contains script for the camera's pan/tilt system Arduino
 
-## rover_drivers
+## Subfolder rover_drivers
 
 Contains launch files to bring up all sensors such as camera and IMU
