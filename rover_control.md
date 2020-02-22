@@ -69,8 +69,9 @@ Open a terminal and enter the following command: `roslaunch rover_nav simulation
 This will launch mapviz along with all other necessary nodes.
 
 #### Launching the mini-rover implementation
-Open a terminal and enter the following command: `roslaunch rover_nav mini-rover.launch`
-This will launch mapviz along with all other necessary nodes.
+1. Setup ROS communication between the base and the rover
+2. On rover, execute the two launch files with the following commands: `roslaunch rover-mini osr.launch` and `roslaunch rover_nav navTest_rover.launch`
+3. On the base, execute the launch file with the following command: `roslaunch rover_nav navTest_base.launch`
 
 #### Displaying ideal path in Mapviz
 1. Change the content of gpsGoals.txt to the desired coordinates and save.
