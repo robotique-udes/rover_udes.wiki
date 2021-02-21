@@ -42,6 +42,16 @@ This ensures that if the autonomous system fails or the GUI fails or gives bad c
 ## Odometry
 
 ## Autonomous system
+The autonomous system is what enables the rover to drive to a destination on it's own while avoiding obstacles on it's path. Do do this, the [ROS navigation stack](http://wiki.ros.org/navigation) is used, which is comprised of these packages:
+* move_base http://wiki.ros.org/move_base
+* Cost Map costmap_2d http://wiki.ros.org/costmap_2d
+* Cost Map Obstacle Layer http://wiki.ros.org/costmap_2d/hydro/obstacles
+* Cost Map Static Layer http://wiki.ros.org/costmap_2d/hydro/staticmap
+* Global Planner Navfn http://wiki.ros.org/navfn
+* Local Planner base_local_planner http://wiki.ros.org/base_local_planner
+
+All configurations specific to our robot can be found in our [rover_nav](https://github.com/robotique-udes/rover_control/tree/master/rover_nav) package.
+Basically the inputs needed are it's local odometry message and frame to know where the robot is located, the point cloud from the RealSense camera to detect obstacles and a goal to reach. The output is a velocity command for the base velocity controller.
 
 ## Visualization
 
