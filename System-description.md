@@ -31,6 +31,13 @@ IMU (inertial measurement unit) is a device containing sensors such as a magneto
 The GPS makes it possible for the robot to localize itself in the world. It is essential to travel to a WGS84 coordinate. The GPS used is the [USGLOBALSAT BU-353-S4](https://www.amazon.ca/-/fr/USGlobalsat-BU-353-S4-USB-Receiver-Black/dp/B008200LHW/ref=dp_ob_title_wld) and the ROS package used to publish the data is the [nmea_navsat_driver](http://wiki.ros.org/nmea_navsat_driver).
 
 ## Control
+This subsystem manages the commands sent to the actuators, i.e. the wheels and the PTU. <br/>
+First of all, our ROS node [teleop_joystick](https://github.com/robotique-udes/rover_control/blob/master/rover_control/src/teleop_joystick.py) subscribes to the gampad's joy topic and published [twist](https://docs.ros.org/en/api/geometry_msgs/html/msg/Twist.html) velocity commands for both the wheels and the PTU. Both of these topics are subscribed by our ROS node [cmd_mux](https://github.com/robotique-udes/rover_control/blob/master/rover_control/src/cmd_mux.py) which also subscribes to other command sources such as the autonomous system and the GUI. Which source to output is decided based on the sources priority. The priority list is the following (a lower number is a higher priority):
+1. manual commands (gamepad)
+2. GUI commands
+3. autonomous commands.
+
+This ensures that if the autonomous system fails or the GUI fails or gives bad commands, the pilot can instantly do a manual override with the gamepad. After _cmd_mux_ publishes the commands, they will be executed by the our [PTU controller](https://github.com/robotique-udes/rover_drivers/blob/master/rover_arduino/src/main.cpp) node and our base velocity controller [differential_drive](https://github.com/robotique-udes/rover_control/tree/master/differential_drive)
 
 ## Odometry
 
