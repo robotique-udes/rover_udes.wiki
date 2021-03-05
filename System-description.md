@@ -40,6 +40,10 @@ First of all, our ROS node [teleop_joystick](https://github.com/robotique-udes/r
 This ensures that if the autonomous system fails or the GUI fails or gives bad commands, the pilot can instantly do a manual override with the gamepad. After _cmd_mux_ publishes the commands, they will be executed by the our [PTU controller](https://github.com/robotique-udes/rover_drivers/blob/master/rover_arduino/src/main.cpp) node and our base velocity controller [differential_drive](https://github.com/robotique-udes/rover_control/tree/master/differential_drive)
 
 ## Odometry
+Odometry is defined as the estimation of the movement of the robot from a certain starting point (usually the initial position when the robot is turned on). Many different sensors can estimate the odometry, the most simple being wheel encoder with which you can tell how far the robot has moved by measuring the amount of rotation each wheel has turned. However, this is not the most accurate way of estimating the odometry because the wheels will inevitably slip on the ground, causing odometry drift. Other sensors that can be used are IMU's for rotation and linear acceleration, GPS for global absolute positioning and cameras for visual odométrie. All of them have their own advantages and draw backs.<br><br>
+In order to get a more precide odometry estimation than any one sensor could provide, it is possible to combine multiple measurements by using what is called an Extended Kalman Filter (EKF). A great package that implements an EKF is the [robot_localization](http://docs.ros.org/en/melodic/api/robot_localization/html/index.html) package.<br><br>
+In our case we use two instances of robot_localization's EKF node, one for local odometry and one for global odometry. For local odometry we only use continuous sensors, aka no GPS, which is susceptible to discrete jumps. This is done so the the filtered odometry can be smooth enough to be used by the autonomous system to easily plan paths. The global odometry uses all sensors, including the GPS, so that we can get an odometry estimation that will not drift over time, thanks to the GPS. That way we can easily give a GPS coordinate goal to the robot, which would be impossible with only intrinsic sensors. <br><br>
+However, GPS data can't be directly used with the EKF, it first has to be converted to odometry data whit the [navsat_transform_node](http://docs.ros.org/en/melodic/api/robot_localization/html/navsat_transform_node.html). More information about integrating GPS data into the EKF can be found [here](http://docs.ros.org/en/melodic/api/robot_localization/html/integrating_gps.html)<br><br>
 
 ## Autonomous system
 The autonomous system is what enables the rover to drive to a destination on it's own while avoiding obstacles on it's path. Do do this, the [ROS navigation stack](http://wiki.ros.org/navigation) is used, which is comprised of these packages:
@@ -54,6 +58,20 @@ All configurations specific to our robot can be found in our [rover_nav](https:/
 Basically the inputs needed are it's local odometry message and frame to know where the robot is located, the point cloud from the RealSense camera to detect obstacles and a goal to reach. The output is a velocity command for the base velocity controller.
 
 ## Visualization
+To understand what is going on with the robot it is important to be able to visualize it's state and it's data. Visualization is much more intuitive that looking at raw numerical data and it can also be necessary in order to teleoperate the robot to make sure it stays safe. <br>
+To accomplish we use three programs:
+1. [RViz](http://wiki.ros.org/rviz)
+2. [MapViz](http://wiki.ros.org/mapviz)
+3. [Our own GUI](https://github.com/robotique-udes/rover_base)
+
+### RViz
+RViz is a 3D viewer that can visualize any sensor data as well as the robot's state. You can even use it to send goal poses to the autonomous system by simple clicking and dragging in the environment.
+
+### MapViz
+MapViz is similar to RViz but it is limited to being in a 2D top down view. It's not quite as useful and versatile as RViz but one thing it can do that RViz can't is display a tile maps such as Google Maps' satellite imagerie, which is useful to easily get a sense of where the robot is located in the world.
+
+### GUI
+Our GUI is used for everything that the other two can't do. It is used to visualize information specific to our rover and execute certain tasks such as taking a panorama or sending GPS position goals to the autonomous system.
 
 ## Arm
 
