@@ -14,6 +14,7 @@ The system can be separated into 7 different subsystems for simplicity:
 ## Inputs
 ### Gamepad
 A [Logitech gamepad](https://www.logitechg.com/en-ca/products/gamepads/f310-gamepad.940-000110.html) is used for manually piloting the rover. The [ROS _joy_ package](http://wiki.ros.org/joy) is used to get the gamepad's button events and publish them to other nodes.
+![Gamepad button mapping](https://github.com/robotique-udes/rover_udes/blob/master/doc/gamepad_button_mapping.jpg)
 
 ### Camera
 USB cameras are used for the pilot to see what is around the robot. It is also used to detect and read markers such as [ArUco markers](https://docs.opencv.org/master/d5/dae/tutorial_aruco_detection.html#:~:text=Markers%20and%20Dictionaries,determines%20its%20identifier%20(id).&text=The%20marker%20size%20determines%20the%20size%20of%20the%20internal%20matrix.) an QR codes. The camera on the PTU (pan and tilt unit) will also be used to generate a panorama.
