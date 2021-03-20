@@ -24,6 +24,8 @@ export ROS_IP=<master_ip>'
 ```
 This creates an alias (function) that will export the connection parameters easily instead of always writing the whole thing everytime. Note that if one of the IP adresses changes, you'll need to edit the alias.
 
+**Note:** A similar process needs to be done on the master, but this should already have been done automatically on startup. In this case, all of the IP adresses need to be set to the master IP adress
+
 ## Connecting to the robot
 In order to connect to the robot you need to know the robot's IP adress as well as your computer's. We'll refer to the robot as the master since that's where the ROS master is run and your computer as the slave. All following commands are done from your computer.<br><br>
 
