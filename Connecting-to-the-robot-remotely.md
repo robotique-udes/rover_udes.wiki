@@ -19,8 +19,7 @@ Open the file `.bashrc` which is located in your home folder. It is a hidden fil
 At the end of the file add the following lines and make sure to change the IP adresses to the correct ones.
 ```bash
 alias rover_multi_machine='export ROS_MASTER_URI=http://<master_ip>:11311
-export ROS_HOSTNAME=<slave_ip>
-export ROS_IP=<master_ip>'
+export ROS_IP=<slave_ip>'
 ```
 This creates an alias (function) that will export the connection parameters easily instead of always writing the whole thing everytime. Note that if one of the IP adresses changes, you'll need to edit the alias.
 
