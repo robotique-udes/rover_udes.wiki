@@ -49,7 +49,7 @@ If the nodes spits a lot of red, kill it, and try again. If it works, it should 
 Plug the gamepad controller to the base station computer.
 In another terminal, launch the teleoperation node
 ```
-roslaunch rover_base simple_teleoperation.launch
+roslaunch rover_control simple_teleop.launch
 ```
 ## Controlling the rover
 The gamepad has two deadman: the two shoulder buttons. Press them both at the same time, and then control the rover using the left joystick.
