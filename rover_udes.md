@@ -11,6 +11,6 @@ Launch file for nodes that run on rover
 ## Jetson's infos
 Name: RobotiqueUdeS
 >
-Username: robotiqueudes
+Username: rover
 >
 Password: roverudes
