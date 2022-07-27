@@ -34,6 +34,7 @@ Note the line that says `ID_SERIAL=<something>`.
 ```
 E: ID_SERIAL=Sonix_Technology_Co.__Ltd._USB_2.0_Camera_SN0001
 ```
+## Creating the udev rule file
 Copy the value and add it to a file called `99-cameras-rovus.rules`.
 For example, if you want to give it the `/dev/video3` device symlink, your file would look like this:
 ```
