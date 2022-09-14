@@ -52,7 +52,7 @@ These should match the two values that showed when you listed the USB devices be
 Create a file called anywhere `99-cameras-rovus.rules`.
 Choose a name for your symlink, and use the two values that you got before. For example, if you want to give it the `/dev/waterproof_camera` device symlink, your file would look like this:
 ```
-SUBSYSTEM=="video4linux", SUBSYSTEMS=="usb", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="6366", ATTR{index}=="0", SYMLINK+="waterproof_camera"
+SUBSYSTEM=="video4linux", SUBSYSTEMS=="usb", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="6366", ATTR{index}=="0", SYMLINK="waterproof_camera"
 ```
 
 Finally, add this file to your `/etc/udev/rules.d` folder (you will need `sudo`), and reload your rules with the following command:
