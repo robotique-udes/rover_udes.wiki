@@ -16,23 +16,23 @@ Make sure that the CANbus to USB converter is NOT plugged in to the jetson when 
 
 ## Base station setup
 Power up the second antenna.
-On any base station computer, execute the following commands, while making sur to replace the `<your ip number here>` placeholder with your actual IP last number, in FOUR TERMINALS.
+On any base station computer, execute the following commands, while making sur to replace the `<your ip number here>` placeholder with your actual IP last number, in FOUR TERMINALS (rover-multimaster, rover-node, laptop-multimaster and laptop-node).
 ```
 export ROS_MASTER_URI=http://192.168.1.<your ip number here>:11311
 export ROS_IP=192.168.1.<your ip number here>
 ```
-In TWO TERMINALS (1 and 2), connect to the rover by running the following command:
+In TWO TERMINALS (rover-multimaster and rover-node), connect to the rover by running the following command:
 ```
 ssh rover@192.168.1.254
 ```
 The password is `roverudes`.
 
-### In terminal 1 AND 3:
+### In terminals rover-multimaster AND laptop-multimaster:
 ```
 roslaunch rover_udes multimaster.launch
 ```
 
-### In terminal 2:
+### In terminal rover-node:
 Launch the drives node:
 ```
 roslaunch rover_control motor_drivers.launch
@@ -46,7 +46,7 @@ If the nodes spits a lot of red, kill it, and try again. If it works, it should 
 ```
 Plug the gamepad controller to the base station computer.
 
-In terminal 4, launch the teleoperation node
+In terminal laptop-node, launch the teleoperation node
 ```
 roslaunch rover_control simple_teleop.launch
 ```
