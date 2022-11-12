@@ -371,6 +371,8 @@ from ui_demo_app import Ui_MyDemoApp
 In `MainWindow.__init__`, add the following lines:
 ```py
 self.ui = Ui_MyDemoApp()
+# The following line can replace the preceding line to load the UI dynamically
+# self.ui = self.loadUi("demo_app.ui")
 self.ui.setupUi(self)
 ```
 Run your application.
