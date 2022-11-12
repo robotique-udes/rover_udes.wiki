@@ -1,8 +1,14 @@
-# Installing QtDesigner
-The easiest way to install QtDesigner is to install PySide6 from `pip` using `pip install pyside6`, then you can launch it using `pyside6-designer`.
+# Installing Qt Designer
+The easiest way to install Qt Designer is to install PySide6 from `pip` using `pip install pyside6`, then you can launch it using `pyside6-designer`.
 
 # Creating a UI: learning from example
 1.
+Launch Qt Designer.
+Select a new Main Window.
+(If you need to create a Widget for rqt, select Widget instead.
+For this tutorial, we will create a standalone Main Window.
+Note that most screenshots were taken while creating a Widget instead of a MainWindow.
+This is not really relevant, and everything should work as expected.)
 Always start by adding a Grid Layout (QGridLayout) to your Widget or MainWindow. Use drag-and-drop to do so.
 
 ![image](https://user-images.githubusercontent.com/55722645/201488748-91ee0eca-7a97-48ba-9c1f-8adf812530f2.png)
@@ -35,16 +41,18 @@ A blue line will appear, this is the place where your new element will be insert
 ![image](https://user-images.githubusercontent.com/55722645/201489101-290955f9-938b-4884-a928-1f8b3727dd4d.png)
 
 Drop it there.
+Set its `objectName` property to `x_spinbox`.
 
 4.
 Add a QLabel in between the first label ("Position") and the newly inserted QSpinBox, and set it's `text` to "x". You can also change the text of a QLabel by double-clicking on it.
-Then, add two more QLabel and two more QSpinBox underneath the first row.
+Then, add two more QLabel and two more QDoubleSpinBox underneath the first row.
 Set the `text` of the labels to "y" and "z".
+Set the `objectName` property of the QDoubleSpinBox to `y_spinbox` and `z_spinbox`.
 
 ![image](https://user-images.githubusercontent.com/55722645/201489333-ad896d93-2530-4ba1-9f0a-0fee58710a53.png)
 
 5.
-Select each QSpinBox, and check the property `readOnly` in the QAbstractSpinBox section (`QAbstractSpinBox::readOnly`).
+Select each QDoubleSpinBox, and check the property `readOnly` in the QAbstractSpinBox section (`QAbstractSpinBox::readOnly`).
 
 ![image](https://user-images.githubusercontent.com/55722645/201489303-ecedf9d0-1608-493c-afdd-45f0a7046391.png)
 
@@ -109,6 +117,7 @@ You can see that the red line is no longer bolder:
 9.
 Set the `text` of the two buttons.
 Add a Horizontal Spacer to push them to the right.
+Set their `objectName` property to `random_button` and `clear_button`.
 
 ![image](https://user-images.githubusercontent.com/55722645/201490208-c9039a85-5dcd-4bea-8ac5-6d858d3846b6.png)
 
@@ -167,6 +176,7 @@ Select the main window, and choose the icon with an "interdiction" logo:
 ![image](https://user-images.githubusercontent.com/55722645/201490702-3b2f009b-c4f4-4081-a322-c987c75b0517.png)
 
 Now, we can copy-paste without worries.
+Set its `objectName` property to `random_2_button`.
 When we are done, we put it back in grid mode:
 
 ![image](https://user-images.githubusercontent.com/55722645/201490726-b74dfabc-54fe-4ff6-ae09-1bbc6171a9a9.png)
@@ -178,13 +188,16 @@ This way, we don't.
 13.
 It is often nicer to show the application name in the top bar, instead of "Form".
 To change this, we need to set the `windowTitle` property of the MainWindow (if you are making a Widget instead, to use in rqt for instance, you need to set the `windowTitle` on the top-level QWidget).
+Set the `windowTitle` property of the main window to `My Demo App`.
+Set the `objectName` property of the main window to `MyDemoApp`.
+Note that they are different: they don't need to be the same, but `objectName` can never include any space.
 
 ![image](https://user-images.githubusercontent.com/55722645/201492730-fc25f0cc-3e0f-43a4-8cde-5f45a35a7ef0.png)
 
 We now have a UI, congratulations!
 We will see how to use it from Python [here](<#creating-a-python-code-for-our-example-ui>).
 
-# Overview of the available elements in QtDesigner
+# Overview of the available elements in Qt Designer
 
 ![image](https://user-images.githubusercontent.com/55722645/201491275-04523771-78a1-4d8e-86ca-bc5832d7b722.png)
 
@@ -222,7 +235,7 @@ We will see how to use it from Python [here](<#creating-a-python-code-for-our-ex
 - QAxWidget -> No idea
 
 ## Input Widgets
-- Combo Box (QComboBox) -> Shows a list of choice, with a drop-down. You can add to the list of choices in code, not sure if you can directly in QtDesigner.
+- Combo Box (QComboBox) -> Shows a list of choice, with a drop-down. You can add to the list of choices in code, not sure if you can directly in Qt Designer.
 - Font Combo Box (QFontComboBox) -> Never used. Might automatically offer the user a choice of fonts available on the system?
 - Line Edit (QLineEdit) -> Editable text that fits on one line. (A `readOnly` property is available to use it for display only, which is also available for many other input elements).
 - Text Edit (QTextEdit) -> Editable text on multiple lines. Can be scrolled if its content doesn't fit in the display area. Can display HTML and other stuff like that, see the doc.
@@ -245,23 +258,23 @@ We will see how to use it from Python [here](<#creating-a-python-code-for-our-ex
 - Graphics View, OpenGL Widget, QtQuick Widget, QWebEngineView -> Complex to use, used for advanced display purposes.
 
 ## Custom Widgets
-- It is possible to create QtDesigner plugins to show custom widgets here. Never used. Usually, it is easier to use the [promotion system](<#custom-widgets-and-promotion>) to use custom Widgets in QtDesigner.
+- It is possible to create Qt Designer plugins to show custom widgets here. Never used. Usually, it is easier to use the [promotion system](<#custom-widgets-and-promotion>) to use custom Widgets in Qt Designer.
 
 # Custom widgets and promotion
 Imagine that I want to create a special QPushButton with special functionnalities.
 In my code, I will subclass the `QPushButton` class (by inheriting from it).
-But how can I use my custom button `MySpecialPushButton` in QtDesigner?
+But how can I use my custom button `MySpecialPushButton` in Qt Designer?
 
 The solution is to use the promotion system.
-This allows you to place a standard widget in QtDesigner, but tell it to replace it with your custom class in the real code.
-In our case, we can place a standard QPushButton in QtDesigner, but when we use our UI in code later on, it will be autmatically transformed (promoted) into a `MySpecialPushButton`.
+This allows you to place a standard widget in Qt Designer, but tell it to replace it with your custom class in the real code.
+In our case, we can place a standard QPushButton in Qt Designer, but when we use our UI in code later on, it will be autmatically transformed (promoted) into a `MySpecialPushButton`.
 
 1.
 Place a standard PushButton.
 In our case, we will reuse the example from above, and promote the "Random" button
 
 # Using our UI from code
-There are two ways to use the UI generated with QtDesigner in code.
+There are two ways to use the UI generated with Qt Designer in code.
 One of them only works in Python, while the second one works in both C++ and Python.
 This tutorial will only show how to do it in Python.
 For C++, use the Qt documentation.
@@ -294,14 +307,85 @@ In order to do this, you don't need to compile your UI file.
 In the [next section](<#creating-a-python-code-for-our-example-ui>), just follow the instructions for dynamic loading.
 
 ## Creating a Python code for our example UI
-TODO
+1.
+Create a folder, and place your UI file there.
+Name it `demo_app.ui`.
+#TODO provide ui file
+
+2.
+Open this folder in VSCode.
+Make sure your are setup for Python development.
+Create a file called `main.py`.
+
+![image](https://user-images.githubusercontent.com/55722645/201494729-3158f022-213f-49d4-accf-c0781192ba8d.png)
+
+3.
+We will now compile the UI file.
+Use either the manual instructions, or if you have the `Qt for Python` extension, right-click que UI file in the file explorer, and select `Compile Qt UI File`.
+This should create a file called `ui_demo_file.py` in the same directory. 
+
+4.
+In `main.py`, import `QApplication` and `QMainWindow` from `PySide6.QtWidgets`.
+```py
+from PySide6.QtWidgets import QApplication, QMainWindow
+```
+
+5.
+Create a class `MainWindow` that inherits from `QMainWindow`.
+In the `__init__` method, call the super `__init__`.
+This will call the parent (QMainWindow) `__init__`.
+```py
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+```
+
+6.
+Create a `main` function.
+In it, create a `QApplication`, and a `MainWindow`.
+Call `show()` on the `MainWindow`, then `exec()` on the `QApplication`.
+Call your `main` function.
+```py
+def main():
+    app = QApplication()
+    window = MainWindow()
+    window.show()
+    app.exec()
+
+
+if __name__ == "__main__":
+    main()
+```
+7.
+Run your script.
+This will show an empty window:
+
+![image](https://user-images.githubusercontent.com/55722645/201494990-a8c85f4a-eeda-485b-a5c2-1daea0f2bfc5.png)
+
+8.
+Now, we will load our compiled UI.
+At the top of the file, import `Ui_MyDemoApp` from `ui_demo_app`:
+```py
+from ui_demo_app import Ui_MyDemoApp
+```
+In `MainWindow.__init__`, add the following lines:
+```py
+self.ui = Ui_MyDemoApp()
+self.ui.setupUi(self)
+```
+Run your application.
+This is great, but nothing works yet.
+
+9.
+TODO connect elements and everything.
+
 
 # Not (yet?) covered topics
-- Signals and slot in QtDesigner. QtDesigner can be used to connect slots and signals directly, using the Slots and Signals editor tab in the bottom-right.
-- QMenuBar and QAction. QMenuBar and actions can be created and configured in QtDesigner (like a "File" menu with "Open and "Close" actions, etc.)
+- Signals and slot in Qt Designer. Qt Designer can be used to connect slots and signals directly, using the Slots and Signals editor tab in the bottom-right.
+- QMenuBar and QAction. QMenuBar and actions can be created and configured in Qt Designer (like a "File" menu with "Open and "Close" actions, etc.)
 - Resources explorer. Used to set custom icons and images where applicable (on buttons or actions, for instance).
-- `Tab` order. It is possible to configure the order of fields and buttons when the `Tab` key is pressed to make the GUI keyboard-friendly, directly in QtDesigner.
-- Keyboard shortcuts. It is possible to configure keyboard shortcuts for buttons, actions and other interactive elements to make the GUI keyboard-friendly, directly in QtDesigner.
-- QSplitter. It is possible to add a Splitter between two widgets, which allows the user to drag the separation between them to select the relative space that each one takes (both vertical and horizontal are available). Google for QSplitter in QtDesigner.
+- `Tab` order. It is possible to configure the order of fields and buttons when the `Tab` key is pressed to make the GUI keyboard-friendly, directly in Qt Designer.
+- Keyboard shortcuts. It is possible to configure keyboard shortcuts for buttons, actions and other interactive elements to make the GUI keyboard-friendly, directly in Qt Designer.
+- QSplitter. It is possible to add a Splitter between two widgets, which allows the user to drag the separation between them to select the relative space that each one takes (both vertical and horizontal are available). Google for QSplitter in Qt Designer.
 - QValidator. It is possible to add a validator to many input elements to restrict the values that can be entered in those fields.
 - Using nested UI files. It is possible to place a simple QWidget in your UI file, and setup another specific UI file on top of it in code, using the same method as used in this tutorial, but on this specific widget. This can be used for QDialog and other popups, or to better separate different parts of a UI. Google for it. 
