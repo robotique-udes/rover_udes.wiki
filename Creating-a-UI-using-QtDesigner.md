@@ -1,5 +1,5 @@
-# Installing Qt Designer
-The easiest way to install Qt Designer is to install PySide6 from `pip` using `pip install pyside6`, then you can launch it using `pyside6-designer`.
+# Installing QtDesigner
+The easiest way to install QtDesigner is to install PySide6 from `pip` using `pip install pyside6`, then you can launch it using `pyside6-designer`.
 
 # Creating a UI: learning from example
 1.
