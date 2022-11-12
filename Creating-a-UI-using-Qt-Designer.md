@@ -136,6 +136,7 @@ We now have a UI, congratulations!
 We will see how to use it from Python later on.
 
 # Overview of the available elements in QtDesigner
+![image](https://user-images.githubusercontent.com/55722645/201491275-04523771-78a1-4d8e-86ca-bc5832d7b722.png)
 ## Layouts and spacers
 - Grid layouts are the most versatile, but you can also use vertical layouts (one column), horizontal layouts (one row), or form layouts (two columns).
 - We saw spacers in the example above, use them to put blank space between elements or to force their positionning.
@@ -148,8 +149,59 @@ We will see how to use it from Python later on.
 - Command Link Button -> No idea what this is, use the documentation.
 - Dialog Button Box -> A pair of Cancel and OK buttons, mostly useful when creating a dialog window (like a confirmation popup, for instance). Buttons are preconfigured so that clicking "OK" will return a success from the dialog, while clicking "Cancel" will return a failure. We can then use this value to decide what we do. A standard QPushButton can be added and configured on a QDialog too. See the documentation for more information.
 
-## Not covered topics
-- QtDesigner can be used to connect slots and signals directly, using the Slots and Signals editor tab in the bottom-right.
-- QMenuBar and actions can be created and configured in QtDesigner (like a "File" menu with "Open and "Close" actions, etc.)
-- It is possible to configure the order of fields and buttons when the `Tab` key is pressed to make the GUI keyboard-friendly, directly in QtDesigner.
-- It is possible to configure keyboard shortcuts for buttons, actions and other interactive elements to make the GUI keyboard-friendly, directly in QtDesigner.
+## Item views
+- Used to display data using the Model View Controller idiom. Google or use the documentation for more information.
+
+## Item Widgets
+- Similar to the view, but much simpler to use for simple cases, albeit more limited in functionnalities. They don't need a model: they store the data themselves.
+
+![image](https://user-images.githubusercontent.com/55722645/201491389-f1cbcda1-4571-43eb-8f53-3f680aec4774.png)
+
+## Containers
+- Group Box (QGroupBox) -> Can be used to create a group of related elements with a title. Placing many QRadioButton in the same Group Box will link them together.
+- Scroll Area (QScrollArea) -> Allow to create a scrollable area. Some other widgets are already scrollable.
+- Tool Box, Tab Widget, Stacked Widget -> Allow to have multiple pages, organized in different ways.
+ - Tool Box (QToolBox) -> Pages are stacked, can be manually changed.
+ - Tab Widget (QTabWidget) -> Pages are in tabs, can be manually changed.
+ - Stacked Widget (QStackedWidget) -> Paged are on top of each other, cannot be manually changed.
+- Frame (QFrame) -> Draw a box around its content.
+- Widget (QWidget) -> Mostly useful using the promotion system and custom widgets (see [Custom widgets and promotion](<#custom-widgets-and-promotion>).
+- MDI Area -> No idea, use the doc
+- Dock Widget (QDockWidget) -> Allows the user to snap elements to the center, bottom, top, left or right of the window, and also allows them to stack them in the same space.
+- QAxWidget -> No idea
+
+## Input Widgets
+- Combo Box (QComboBox) -> Shows a list of choice, with a drop-down. You can add to the list of choices in code, not sure if you can directly in QtDesigner.
+- Font Combo Box (QFontComboBox) -> Never used. Might automatically offer the user a choice of fonts available on the system?
+- Line Edit (QLineEdit) -> Editable text that fits on one line. (A `readOnly` property is available to use it for display only, which is also available for many other input elements).
+- Text Edit (QTextEdit) -> Editable text on multiple lines. Can be scrolled if its content doesn't fit in the display area. Can display HTML and other stuff like that, see the doc.
+- Plain Text Edit (QPlainTextEdit) -> Like QTextEdit, but doens't display HTML or anything.
+- Spin Box (QSpinBox) -> Can enter or display integers. There are arrow to raise or lower tha value by a configurable interval (can be different between up and down directions). These arrows can be hidden (both or only one). Max and min values can be configured. Scrolling when we hover on this element does the same thing a the arrows. Can also be edited directly by typing the new value on the keyboard.
+- Double Spin Box (QDoubleSpinBox) -> Same as the QSpinBox, but used for floating point numbers. The number of shown decimal places can be configured.
+- Time Edit, Date Edit, Date/Time Edit -> Never used, self explanatory.
+- Horizontal/Vertical Scroll Bar -> Self explanatory.
+- Horizontal/Vertical Slider, Dial -> Works similarly to a spin box (scroll aware, configurable step, stores a value as an integer). The value cannot be read directly or edited directly.
+- Key Sequence Edit -> Never used, allows to configure a keyboard shortcut.
+
+![image](https://user-images.githubusercontent.com/55722645/201492327-a5ec560f-72a2-43aa-ad73-07db3f4cc8a8.png)
+
+## Display
+- Label -> Display text, read-only. Text can be changed in code if needed.
+- Text Browser -> Similar to QTextEdit, read-only.
+- Calendar Widget, LCD Number -> Never used, self explanatory.
+- Progress Bar -> Very nice. The display can be configured (X/TOTAL, %, etc.). Also has a mode "progressing" in which the bars shows that work is being done, even though we can't really count the progress being made to display real progress.
+- Horizontal/Vertical Line -> For decoration. Self explanatory.
+- Graphics View, OpenGL Widget, QtQuick Widget, QWebEngineView -> Complex to use, used for advanced display purposes.
+
+## Custom Widgets
+- It is possible to create QtDesigner plugins to show custom widgets here. Never used. Usually, it is easier to use the [promotion system](<#custom-widgets-and-promotion>) to use custom Widgets in QtDesigner.
+
+# Custom widgets and promotion
+
+# Not (yet?) covered topics
+- Signals and slot in QtDesigner. QtDesigner can be used to connect slots and signals directly, using the Slots and Signals editor tab in the bottom-right.
+- QMenuBar and QAction. QMenuBar and actions can be created and configured in QtDesigner (like a "File" menu with "Open and "Close" actions, etc.)
+- `Tab` order. It is possible to configure the order of fields and buttons when the `Tab` key is pressed to make the GUI keyboard-friendly, directly in QtDesigner.
+- Keyboard shortcuts. It is possible to configure keyboard shortcuts for buttons, actions and other interactive elements to make the GUI keyboard-friendly, directly in QtDesigner.
+- QSplitter. It is possible to add a Splitter between two widgets, which allows the user to drag the separation between them to select the relative space that each one takes (both vertical and horizontal are available). Google for QSplitter in QtDesigner.
+- QValidator. It is possible to add a validator to many input elements to restrict the values that can be entered in those fields.
